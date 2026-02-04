@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Education - เรียนรู้เทคโนโลยี</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showSection('home')">ComEdu<span style="color:var(--accent-color)">.Tech</span></div>
+        <ul class="nav-links">
+            <li onclick="showSection('home')">หน้าแรก</li>
+            <li onclick="showSection('basics')">พื้นฐาน</li>
+            <li onclick="showSection('hardware')">ฮาร์ดแวร์</li>
+            <li onclick="showSection('software')">ซอฟต์แวร์</li>
+            <li onclick="showSection('network')">เครือข่าย</li>
+            <li onclick="showSection('trends')">เทรนด์</li>
+            <li onclick="showSection('quiz')">แบบทดสอบ</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>ยินดีต้อนรับสู่โลกแห่ง<br><span style="color:var(--primary-color)">คอมพิวเตอร์และเทคโนโลยี</span></h1>
+                <p>เรียนรู้พื้นฐาน ฮาร์ดแวร์ ซอฟต์แวร์ และเทคโนโลยีสมัยใหม่ พร้อมทดสอบความรู้</p>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="showSection('basics')">เริ่มเรียนรู้เลย</button>
+                    <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid white;" onclick="showSection('quiz')">ทำแบบทดสอบ</button>
+                </div>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card" onclick="showSection('basics')" style="cursor:pointer">
+                    <h3>📚 บทเรียนครบครัน</h3>
+                    <p>เนื้อหาครอบคลุมตั้งแต่พื้นฐานจนถึงเทคโนโลยีล้ำสมัย</p>
+                </div>
+                <div class="card" onclick="showSection('quiz')" style="cursor:pointer">
+                    <h3>🏆 แบบทดสอบ 40 ข้อ</h3>
+                    <p>วัดความรู้ของคุณด้วยข้อสอบที่ครอบคลุมทุกเนื้อหา</p>
+                </div>
+                <div class="card">
+                    <h3>✨ เข้าใจง่าย</h3>
+                    <p>สรุปเนื้อหาสำคัญ ย่อยง่าย เหมาะสำหรับผู้เริ่มตน</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Sections Container (Dynamic Injection) -->
+        <div id="dynamic-content-area"></div>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="quiz-container">
+                <div id="quiz-start">
+                    <h2 style="text-align: center; margin-bottom: 1rem;">แบบทดสอบวัดความรู้ 40 ข้อ</h2>
+                    <p style="text-align: center; color: var(--text-dim); margin-bottom: 2rem;">ทดสอบความรู้ความเข้าใจเกี่ยวกับคอมพิวเตอร์และเทคโนโลยี</p>
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+                    </div>
+                </div>
+
+                <div id="quiz-game" style="display: none;">
+                    <div class="quiz-header">
+                        <span>ข้อที่ <span id="current-q">1</span> / 40</span>
+                        <span>คะแนน: <span id="score">0</span></span>
+                    </div>
+                    <div id="question-text" class="question-text">
+                        คำถามจะปรากฏที่นี่...
+                    </div>
+                    <div id="options-container" class="options-grid">
+                        <!-- Options injected here -->
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="result-screen" style="display: none;">
+                    <h2>สรุปผลคะแนน</h2>
+                    <div class="score-display">
+                        <span id="final-score">0</span> / 40
+                    </div>
+                    <p id="result-message">ยอดเยี่ยมมาก!</p>
+                    <button class="btn btn-primary" onclick="resetQuiz()">ทำแบบทดสอบอีกครั้ง</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
